@@ -7,4 +7,11 @@ export type Article = {
   image: string | null
   slug: string
   perex: string
+  tag: string | null
+}
+
+/** One choice from the `tag` dropdown on articles in the CMS. */
+export type ArticleTag = {
+  value: string
+  label: string
 }

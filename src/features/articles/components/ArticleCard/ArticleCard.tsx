@@ -1,7 +1,5 @@
-import { Label } from '@/common/components/Label/Label'
 import { Typography } from '@/common/components/Typography/Typography'
 import { cn } from '@/common/utils/cn'
-import { formatDate } from '@/common/utils/dateFormatter'
 import { getImageUrl } from '@/common/utils/getImageUrl'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,7 +9,6 @@ type ArticleCardProps = {
   title: string
   perex: string
   image: string | null
-  date_created: string
   isHighlighted?: boolean
   className?: string
   slug: string
@@ -23,7 +20,6 @@ export function ArticleCard({
   image,
   perex,
   slug,
-  date_created,
   className,
   isHighlighted,
 }: ArticleCardProps) {
@@ -60,19 +56,16 @@ export function ArticleCard({
           </span>
         )}
       </div>
-      <div className='flex flex-col items-start justify-start gap-4'>
-        <Label text={formatDate(date_created)} />
-        <div className='flex flex-col gap-2'>
-          <Typography
-            variant={isHighlighted ? 'h2' : 'h3'}
-            className={cn('line-clamp-2')}
-          >
-            {title}
-          </Typography>
-          <Typography variant='body' className='line-clamp-3'>
-            {perex}
-          </Typography>
-        </div>
+      <div className='flex flex-col items-start justify-start gap-2'>
+        <Typography
+          variant={isHighlighted ? 'h2' : 'h3'}
+          className={cn('line-clamp-2')}
+        >
+          {title}
+        </Typography>
+        <Typography variant='body' className='line-clamp-3'>
+          {perex}
+        </Typography>
       </div>
     </Link>
   )

@@ -28,14 +28,15 @@ const mockProps: Article = {
   title: 'Заголовок статьи',
   slug: 'zagolovok-stati',
   perex: 'Краткое описание статьи для предварительного просмотра',
-  date_created: '15 января 2024',
+  date_created: '2024-01-15T00:00:00.000Z',
   image: '/test-image.jpg',
   date_updated: '',
   content: '',
+  tag: null,
 }
 
 describe('ArticleCard component', () => {
-  it('renders the title, perex and published date', () => {
+  it('renders the title and perex', () => {
     render(<ArticleCard {...mockProps} />)
 
     expect(screen.getByText('Заголовок статьи')).toBeInTheDocument()
@@ -44,7 +45,16 @@ describe('ArticleCard component', () => {
         'Краткое описание статьи для предварительного просмотра',
       ),
     ).toBeInTheDocument()
-    expect(screen.getByText(formatDate('15 января 2024'))).toBeInTheDocument()
+  })
+
+  // The highlighted post is spread in whole, so the card is handed a date even
+  // though it must not show one.
+  it('does not render the published date', () => {
+    render(<ArticleCard {...mockProps} />)
+
+    expect(
+      screen.queryByText(formatDate(mockProps.date_created)),
+    ).not.toBeInTheDocument()
   })
 
   it('renders image when image prop is provided', () => {

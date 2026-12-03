@@ -1,7 +1,5 @@
-import { Label } from '@/common/components/Label/Label'
 import { Typography } from '@/common/components/Typography/Typography'
 import { cn } from '@/common/utils/cn'
-import { formatDate } from '@/common/utils/dateFormatter'
 import { getImageUrl } from '@/common/utils/getImageUrl'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -13,7 +11,6 @@ export function SearchPostCard({
   image,
   perex,
   url,
-  date_created,
   className,
 }: SearchPostCardProps) {
   return (
@@ -39,7 +36,6 @@ export function SearchPostCard({
         </div>
       )}
       <div className='flex flex-col items-start justify-start gap-2'>
-        {date_created && <Label text={formatDate(date_created)} />}
         <Typography variant='h3' className='line-clamp-2'>
           {title}
         </Typography>

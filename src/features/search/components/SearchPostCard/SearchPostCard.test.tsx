@@ -1,4 +1,3 @@
-import { formatDate } from '@/common/utils/dateFormatter'
 import { render, screen } from '@testing-library/react'
 
 import { SearchPostCard } from './SearchPostCard'
@@ -28,21 +27,17 @@ const mockProps: SearchPostCardProps = {
   title: 'Заголовок результата поиска',
   slug: 'zagolovok-rezultata-poiska',
   perex: 'Краткое описание найденного материала',
-  date_created: '2024-01-15T00:00:00.000Z',
   image: '/test-image.jpg',
   url: '/news-and-events/zagolovok-rezultata-poiska',
 }
 
 describe('SearchPostCard component', () => {
-  it('renders the title, perex and published date', () => {
+  it('renders the title and perex', () => {
     render(<SearchPostCard {...mockProps} />)
 
     expect(screen.getByText('Заголовок результата поиска')).toBeInTheDocument()
     expect(
       screen.getByText('Краткое описание найденного материала'),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(formatDate('2024-01-15T00:00:00.000Z')),
     ).toBeInTheDocument()
   })
 
