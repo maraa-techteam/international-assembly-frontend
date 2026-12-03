@@ -32,6 +32,7 @@ const mockProps: Article = {
   image: '/test-image.jpg',
   date_updated: '',
   content: '',
+  tag: null,
 }
 
 describe('ArticleCard component', () => {

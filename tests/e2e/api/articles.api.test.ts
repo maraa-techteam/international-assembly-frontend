@@ -62,6 +62,58 @@ test.describe('Articles API', () => {
     }
   })
 
+  // The news page builds its tag filter from this field's dropdown choices.
+  // Reading a field definition is a separate public permission from reading
+  // articles, so this fails if it is withdrawn and the filter would vanish.
+  test('article tag choices are publicly readable', async ({ request }) => {
+    test.skip(
+      !process.env.DIRECTUS_CMS_URL,
+      'DIRECTUS_CMS_URL env var is not set',
+    )
+
+    const response = await request.get(`${BASE_URL}/fields/article/tag`)
+
+    expect(response.ok()).toBeTruthy()
+    const json = await response.json()
+    const choices = json.data?.meta?.options?.choices
+    expect(Array.isArray(choices)).toBe(true)
+    expect(choices.length).toBeGreaterThan(0)
+    for (const choice of choices) {
+      expect(typeof choice.value).toBe('string')
+      expect(typeof choice.text).toBe('string')
+    }
+  })
+
+  test('articles can be filtered by tag', async ({ request }) => {
+    test.skip(
+      !process.env.DIRECTUS_CMS_URL,
+      'DIRECTUS_CMS_URL env var is not set',
+    )
+
+    const listResponse = await request.get(`${BASE_URL}/items/article`, {
+      params: { fields: 'tag', 'filter[tag][_nnull]': 'true', limit: '1' },
+    })
+
+    expect(listResponse.ok()).toBeTruthy()
+    const listJson = await listResponse.json()
+    expect(Array.isArray(listJson.data)).toBe(true)
+
+    if (listJson.data.length > 0) {
+      const tag = listJson.data[0].tag
+
+      const response = await request.get(`${BASE_URL}/items/article`, {
+        params: { 'filter[tag][_eq]': tag, fields: 'id,tag' },
+      })
+
+      expect(response.ok()).toBeTruthy()
+      const json = await response.json()
+      expect(json.data.length).toBeGreaterThan(0)
+      for (const article of json.data) {
+        expect(article.tag).toBe(tag)
+      }
+    }
+  })
+
   test('article endpoint returns 200 for invalid slug with empty result', async ({
     request,
   }) => {

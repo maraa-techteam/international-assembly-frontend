@@ -1,4 +1,5 @@
 import { fetchNewsAndEventsPage } from '@/common/api/fetchNewsAndEventsPage'
+import type { SearchParams } from '@/common/types/SearchParams'
 import { buildPageMetadata } from '@/config/seo'
 import { ArticlesListPage } from '@/features/articles/pages/ArticlesListPage'
 import type { Metadata } from 'next'
@@ -13,6 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default async function Page() {
-  return <ArticlesListPage />
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>
+}) {
+  return <ArticlesListPage searchParams={searchParams} />
 }
