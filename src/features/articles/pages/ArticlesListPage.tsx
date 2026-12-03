@@ -58,7 +58,6 @@ export async function ArticlesListPage({
                   title={article.title}
                   perex={article.perex}
                   image={article.image}
-                  date_created={article.date_created}
                   id={article.id}
                 />
               ),

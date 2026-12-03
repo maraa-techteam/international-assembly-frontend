@@ -1,10 +1,8 @@
 import { Grid } from '@/common/components/Grid/Grid'
 import { JsonLd } from '@/common/components/JsonLd/JsonLd'
-import { Label } from '@/common/components/Label/Label'
 import { RichTextPreview } from '@/common/components/RichTextPreview/RichTextPreview'
 import { Section } from '@/common/components/Section/Section'
 import Typography from '@/common/components/Typography/Typography'
-import { formatDate } from '@/common/utils/dateFormatter'
 import { getImageUrl } from '@/common/utils/getImageUrl'
 import { articleSchema, breadcrumbSchema } from '@/config/schema'
 import { fetchArticle } from '@/features/articles/api/fetchArticle'
@@ -69,7 +67,6 @@ export async function ArticleDetailPage({
       )}
       <Section color='contrast' className='w-full lg:max-w-200'>
         <Typography variant='h1'>{article?.title}</Typography>
-        <Label text={formatDate(article?.date_created)} />
         <div className='relative aspect-video w-full overflow-hidden rounded-lg bg-[#f5f5f5]'>
           {article?.image ? (
             <Image
@@ -100,7 +97,6 @@ export async function ArticleDetailPage({
                   title={card.title}
                   perex={card.perex}
                   image={card.image}
-                  date_created={card.date_created}
                   id={card.id}
                 />
               )

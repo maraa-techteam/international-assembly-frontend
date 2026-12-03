@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Articles no longer show their publication date — not on the cards in
+  **News and events**, on the home page or in search results, nor on the
+  article page itself. News is still listed newest first.
 - The **Literature** page now shows the literature catalogue by category
   instead of a work-in-progress placeholder, and the section is included in the
   sitemap.

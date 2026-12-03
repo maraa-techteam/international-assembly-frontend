@@ -168,7 +168,6 @@ export default async function Home() {
                   title={card.title}
                   perex={card.perex}
                   image={card.image}
-                  date_created={card.date_created}
                   id={card.id}
                 />
               )

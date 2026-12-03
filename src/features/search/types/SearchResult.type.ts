@@ -5,7 +5,6 @@ export type ArticleSearchResult = {
   title: string
   perex?: string | null
   image: string | null
-  date_created?: string
   slug: string
 }
 

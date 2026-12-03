@@ -35,7 +35,7 @@ export async function fetchSearchResults(query: string): Promise<{
         withOptions(
           readItems('article', {
             search: query,
-            fields: ['id', 'title', 'perex', 'image', 'date_created', 'slug'],
+            fields: ['id', 'title', 'perex', 'image', 'slug'],
           }),
           cacheOptions,
         ),
